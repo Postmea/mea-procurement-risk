@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Dashboard: Procurement & Delivery Risk</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Prompt', sans-serif; background-color: #f1f5f9; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        .animate-fade-in { animation: fadeIn 0.8s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { height: 8px; width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 pb-12">
+
+    <div class="bg-slate-900 text-white pt-10 pb-16 px-6 rounded-b-3xl shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10 transform translate-x-1/4 -translate-y-1/4">
+            <i class="fas fa-ship text-9xl"></i>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Executive Report</span>
+                <span class="text-slate-400 text-sm"><i class="far fa-clock mr-1"></i> อัพเดทข้อมูลล่าสุด 25 มีนาคม 2569</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">รายงานความเสี่ยงด้านการจัดซื้อและการส่งมอบ</h1>
+            <p class="text-slate-300 text-lg">ติดตามสถานการณ์ Supply Chain ภายใต้ความขัดแย้งภูมิภาคตะวันออกกลาง</p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 mt-8">
+        
+        <div class="mb-4 text-2xl font-bold text-slate-800 animate-fade-in"><i class="fas fa-users-cog text-rose-600 mr-2"></i>ส่วนที่ 0: พัสดุสำคัญสำหรับ ฟข. เพื่อบริการประชาชน</div>
+        <p class="text-sm text-slate-600 mb-6 animate-fade-in"><i class="fas fa-filter text-slate-400 mr-1"></i> คัดเฉพาะรายการที่มี Stock + PO ใช้งานได้ไม่เกิน 10 เดือน</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 animate-fade-in">
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-slate-700 bg-white">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-slate-500 font-semibold">พัสดุสำคัญที่ต้องเฝ้าระวังรวม</p>
+                        <h2 class="text-3xl font-bold text-slate-700 mt-1">22 <span class="text-lg text-slate-500 font-normal">รายการ</span></h2>
+                    </div>
+                    <div class="bg-slate-100 p-3 rounded-full text-slate-600"><i class="fas fa-list-ol text-2xl"></i></div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-rose-500 bg-rose-50/30">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-slate-500 font-semibold">วิกฤต (Stock <= 3 เดือน)</p>
+                        <h2 class="text-3xl font-bold text-rose-600 mt-1">1 <span class="text-lg text-rose-500 font-normal">รายการ</span></h2>
+                        <p class="text-xs text-rose-600 mt-1">ต่ำสุด: SELF-AMAL. CR. RUBBER TAPE (3 ด.)</p>
+                    </div>
+                    <div class="bg-rose-100 p-3 rounded-full text-rose-500"><i class="fas fa-siren-on text-2xl"></i></div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-orange-500 bg-orange-50/30">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-slate-500 font-semibold">เสี่ยงสูง (Stock 4 - 6 เดือน)</p>
+                        <h2 class="text-3xl font-bold text-orange-600 mt-1">4 <span class="text-lg text-orange-500 font-normal">รายการ</span></h2>
+                        <p class="text-xs text-orange-600 mt-1">เร่งหาทางนำเข้าพัสดุโดยเร็ว</p>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded-full text-orange-500"><i class="fas fa-exclamation-circle text-2xl"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 shadow-sm animate-fade-in mb-16 custom-scrollbar">
+            <h3 class="text-xl font-bold mb-4"><i class="fas fa-table text-slate-600 mr-2"></i>รายการพัสดุสำคัญ (เรียงตาม Stock คงเหลือจากน้อยไปมาก)</h3>
+            <div class="overflow-x-auto max-h-[500px] custom-scrollbar border border-slate-200 rounded-lg">
+                <table class="w-full text-left border-collapse min-w-[1000px] relative">
+                    <thead class="sticky top-0 bg-slate-100 shadow-sm z-10">
+                        <tr class="text-slate-600 text-sm">
+                            <th class="p-3 w-32 border-b-2 border-slate-200">ระดับความเสี่ยง</th>
+                            <th class="p-3 w-36 border-b-2 border-slate-200">รหัสพัสดุ</th>
+                            <th class="p-3 w-80 border-b-2 border-slate-200">ชื่อพัสดุ (Material Name)</th>
+                            <th class="p-3 w-20 text-center border-b-2 border-slate-200">หน่วย</th>
+                            <th class="p-3 w-28 text-center border-b-2 border-slate-200">Stock + PO<br>(เดือน)</th>
+                            <th class="p-3 border-b-2 border-slate-200">สถานะ / แนวทางแก้ไข</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-slate-100 bg-rose-50/40 hover:bg-rose-50 transition">
+                            <td class="p-3"><span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">วิกฤต (<= 3ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">5970-316-93000</td>
+                            <td class="p-3 text-slate-600 font-semibold">SELF-AMAL. CR. RUBBER TAPE (NEOPRENE)</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-red-600 font-bold text-center text-lg">3</td>
+                            <td class="p-3">
+                                <span class="text-xs text-blue-600 font-medium leading-tight inline-block"><i class="fas fa-tools mr-1"></i> <b>แนวทางแก้ไข:</b> เนื่องจาก Bid ก่อนหน้ายกเลิก ปัจจุบันดำเนินการออก MA9-8591-WLZ (ซื้อคัดเลือก) คาดว่าของจะเข้าประมาณ มิถุนายน 2569</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 bg-orange-50/20 hover:bg-orange-50 transition">
+                            <td class="p-3"><span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">สูง (4-6ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-259-24300</td>
+                            <td class="p-3 text-slate-600">TERM KIT IND 12/20kV F/240 SQMM.</td>
+                            <td class="p-3 text-center text-slate-500">KIT</td>
+                            <td class="p-3 text-orange-600 font-bold text-center">4</td>
+                            <td class="p-3">
+                                <span class="text-xs text-emerald-600 font-medium leading-tight inline-block"><i class="fas fa-check-circle mr-1"></i> <b>สถานะ:</b> ปัจจุบันมี MP9-8950-JGZ รอลงนามสัญญากับ บริษัท เอส.บี.เอส.เอ็นจิเนียริ่ง จำกัด</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 bg-orange-50/20 hover:bg-orange-50 transition">
+                            <td class="p-3"><span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">สูง (4-6ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-093-00400</td>
+                            <td class="p-3 text-slate-600">TERMINAL LUG 2.5 SQMM.</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-orange-600 font-bold text-center">5</td>
+                            <td class="p-3">
+                                <span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 bg-orange-50/20 hover:bg-orange-50 transition">
+                            <td class="p-3"><span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">สูง (4-6ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">5605-023-50000</td>
+                            <td class="p-3 text-slate-600">EYE NUT F/ 5/8 IN BOLT</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-orange-600 font-bold text-center">6</td>
+                            <td class="p-3">
+                                <span class="text-xs text-red-600 font-medium inline-block"><i class="fas fa-exclamation-circle mr-1"></i> <b>ปัญหา:</b> ยังหาผู้ขายรายใหม่ไม่ได้</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 bg-orange-50/20 hover:bg-orange-50 transition">
+                            <td class="p-3"><span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">สูง (4-6ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6155-160-57200</td>
+                            <td class="p-3 text-slate-600">PIN POST INSULATOR CLASS 56/57-2</td>
+                            <td class="p-3 text-center text-slate-500">SET</td>
+                            <td class="p-3 text-orange-600 font-bold text-center">6</td>
+                            <td class="p-3">
+                                <span class="text-xs text-orange-600 font-medium inline-block"><i class="fas fa-search-dollar mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา (อยู่ในรายการที่คาดว่าจะมีความเสี่ยง)</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">5210-680-30300</td>
+                            <td class="p-3 text-slate-600">PVC METER BOARD 20 x 2 x 60CM</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">7</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">5605-005-50400</td>
+                            <td class="p-3 text-slate-600">MACHINE BOLT 5/8X4 IN</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">8</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-070-16600</td>
+                            <td class="p-3 text-slate-600">PAR GROOVE CLAMP F/70-185 SQMM.</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">8</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-073-18570</td>
+                            <td class="p-3 text-slate-600">STIRRUP CLAMP FOR 35-185 SQMM.</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">8</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-074-16500</td>
+                            <td class="p-3 text-slate-600">TAP CONN COMPRESS 185-120 SQMM.</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium leading-tight inline-block"><i class="fas fa-tools mr-1"></i> <b>แนวทางแก้ไข:</b> เนื่องจาก Bid ก่อนหน้ายกเลิก ปัจจุบันอยู่ระหว่างดำเนินการออกซื้อวิธีคัดเลือก</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-135-18500</td>
+                            <td class="p-3 text-slate-600">PREFORM DE.GRIP,COATED F/185 SQMM.AWC</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-216-00400</td>
+                            <td class="p-3 text-slate-600">COVERED TIE WIRE SOLID AL. 16 SQMM.</td>
+                            <td class="p-3 text-center text-slate-500">M</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-229-20600</td>
+                            <td class="p-3 text-slate-600">ALL AL SPACED AERIAL CABLE 25KV 185 SQMM</td>
+                            <td class="p-3 text-center text-slate-500">M</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">4010-303-25000</td>
+                            <td class="p-3 text-slate-600">GUY WIRE 5/16 IN.</td>
+                            <td class="p-3 text-center text-slate-500">M</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">4010-303-30000</td>
+                            <td class="p-3 text-slate-600">GUY WIRE 3/8 IN.</td>
+                            <td class="p-3 text-center text-slate-500">M</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">5970-311-62100</td>
+                            <td class="p-3 text-slate-600">PVC ELECTRICAL TAPE WHITE 19 MM. X 20 M</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">5970-311-62210</td>
+                            <td class="p-3 text-slate-600">PVC ELECTRICAL TAPE RED 3/4 IN x 10 M</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-088-16600</td>
+                            <td class="p-3 text-slate-600">BARTAP CONN DOUBLE EYE BOLT F/35-185SQMM</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">9</td>
+                            <td class="p-3">
+                                <span class="text-xs text-orange-600 font-medium leading-tight inline-block"><i class="fas fa-exclamation-triangle mr-1"></i> <b>แนวทางแก้ไข:</b> เนื่องจาก Bid ก่อนหน้ายกเลิก ปัจจุบันอยู่ระหว่างดำเนินการออกซื้อวิธีคัดเลือก (อยู่ในรายการที่คาดว่าจะมีความเสี่ยง)</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-074-16600</td>
+                            <td class="p-3 text-slate-600">TAP CONN COMPRESS 185-185 SQMM.</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">10</td>
+                            <td class="p-3">
+                                <span class="text-xs text-blue-600 font-medium leading-tight inline-block"><i class="fas fa-tools mr-1"></i> <b>แนวทางแก้ไข:</b> เนื่องจาก Bid ก่อนหน้ายกเลิก ปัจจุบันอยู่ระหว่างดำเนินการออกซื้อวิธีคัดเลือก</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">6145-215-01300</td>
+                            <td class="p-3 text-slate-600">SERVICE ENTRANCE CABLE 1X10SQMM(BLACK)</td>
+                            <td class="p-3 text-center text-slate-500">M</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">10</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-[11px] font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง (7-10ด.)</span></td>
+                            <td class="p-3 font-medium text-slate-700">5970-307-50700</td>
+                            <td class="p-3 text-slate-600">ALUMINIUM TAPE 16 MM. x 18 CM.</td>
+                            <td class="p-3 text-center text-slate-500">EA</td>
+                            <td class="p-3 text-slate-700 font-semibold text-center">10</td>
+                            <td class="p-3"><span class="text-xs text-blue-600 font-medium inline-block"><i class="fas fa-sync-alt mr-1"></i> <b>สถานะ:</b> อยู่ระหว่างจัดหา</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        
+        <div class="mb-4 text-2xl font-bold text-slate-800 animate-fade-in"><i class="fas fa-search-dollar text-blue-600 mr-2"></i>ส่วนที่ 1: สถานะรายการอยู่ระหว่างจัดหา (Sourcing Risk)</div>
+        <hr class="border-slate-300 mb-6 animate-fade-in">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-fade-in">
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-purple-500 bg-purple-50/50">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold mb-1">ยกเลิกจัดหา (หลัง 28 ก.พ.)</p>
+                        <h2 class="text-3xl font-bold text-purple-600">3 <span class="text-sm text-slate-600 font-normal">รายการ</span></h2>
+                        <p class="text-[10px] text-purple-700 mt-1"><i class="fas fa-ban mr-1"></i> ไม่มีผู้ยื่น / ราคาเกินราคากลาง</p>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded-full text-purple-500"><i class="fas fa-file-excel text-xl"></i></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-red-500">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold mb-1">เสี่ยงสูง (รอผู้ขายยืนยัน)</p>
+                        <h2 class="text-3xl font-bold text-red-600">5 <span class="text-sm text-slate-600 font-normal">รายการ</span></h2>
+                        <p class="text-[10px] text-red-600 mt-1"><i class="fas fa-arrow-trend-up mr-1"></i> ราคาพุ่งสูงกว่าราคากลาง</p>
+                    </div>
+                    <div class="bg-red-100 p-3 rounded-full text-red-500"><i class="fas fa-exclamation-triangle text-xl"></i></div>
+                </div>
+            </div>
+            
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-orange-500">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold mb-1">ปัญหาหลักที่พบ (Key Issue)</p>
+                        <h2 class="text-lg font-bold text-orange-600 leading-tight">ผู้ขายไม่ยืนยันราคา<br>& ไม่ทราบประกาศ</h2>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded-full text-orange-500"><i class="fas fa-comments-dollar text-xl"></i></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 border-l-4 border-blue-500">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold mb-1">สินค้าที่มี Stock ต่ำสุด</p>
+                        <h2 class="text-3xl font-bold text-blue-600">0 <span class="text-sm text-slate-600 font-normal">เดือน</span></h2>
+                        <p class="text-[10px] text-slate-500 mt-1">115 kV SPL KIT</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-full text-blue-500"><i class="fas fa-boxes text-xl"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm">
+                <h3 class="text-xl font-bold mb-4"><i class="fas fa-chart-bar text-indigo-500 mr-2"></i>เปรียบเทียบราคากลาง vs ราคาเสนอต่ำสุด (รายการที่ยังไม่ถูกยกเลิก)</h3>
+                <div class="relative h-64 w-full">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 shadow-sm bg-gradient-to-br from-white to-blue-50">
+                <h3 class="text-xl font-bold mb-4 text-indigo-900"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>แนวทางแก้ไข (การจัดหา)</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-3 mt-1"><i class="fas fa-file-contract"></i></span>
+                        <div>
+                            <h4 class="font-semibold text-sm">1. ทบทวนราคากลางใหม่เร่งด่วน</h4>
+                            <p class="text-xs text-slate-600">ราคากลางเดิมไม่สะท้อนต้นทุนปัจจุบัน (เช่น กรณี SPL KIT เสนอราคาสูงกว่า 30%)</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-3 mt-1"><i class="fas fa-industry"></i></span>
+                        <div>
+                            <h4 class="font-semibold text-sm">2. เร่งรัดรายการที่ Stock ต่ำ</h4>
+                            <p class="text-xs text-slate-600">โดยเฉพาะรายการที่มี Stock 0-5 เดือน ป้องกันการขาดแคลน</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-8 glass-card rounded-2xl p-6 shadow-sm animate-fade-in custom-scrollbar overflow-x-auto mb-16" style="animation-delay: 0.3s;">
+            <div class="flex justify-between items-end mb-4 min-w-[1000px]">
+                <h3 class="text-xl font-bold"><i class="fas fa-layer-group text-teal-500 mr-2"></i>รายละเอียดความเสี่ยงด้านการจัดซื้อ (Risk Prioritization)</h3>
+                <span class="text-xs bg-slate-200 text-slate-600 px-3 py-1 rounded-full"><i class="fas fa-info-circle mr-1"></i> รวม 3 รายการที่ถูกยกเลิกหลัง 28 ก.พ. 69</span>
+            </div>
+            <table class="w-full text-left border-collapse min-w-[1050px]">
+                <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-sm border-b-2 border-slate-200">
+                        <th class="p-3 rounded-tl-lg w-28">สถานะ / ความเสี่ยง</th>
+                        <th class="p-3 w-64">รหัสพัสดุ / รายการ</th>
+                        <th class="p-3 text-center w-20">Stock<br>(เดือน)</th>
+                        <th class="p-3">ข้อมูลงบประมาณ / ราคากลาง (VAT แล้ว)</th>
+                        <th class="p-3 rounded-tr-lg">สถานะ / สาเหตุ / หมายเหตุ</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    <tr class="border-b border-purple-200 bg-purple-100/40 hover:bg-purple-100/60 transition">
+                        <td class="p-3"><span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-bold w-full inline-flex items-center justify-center shadow-sm"><i class="fas fa-ban mr-1"></i> ยกเลิก</span></td>
+                        <td class="p-3 font-medium">6145-281-80200<br><span class="text-slate-500 text-xs">115 kV SPL KIT F/800 (ST)</span></td>
+                        <td class="p-3 font-bold text-center text-red-600 text-lg">0</td>
+                        <td class="p-3 text-slate-600">กลาง: 32,549,400.00 บ.<br>งบฯ: 48,198,150.00 บ.<br><span class="text-xs bg-purple-100 px-2 py-0.5 rounded text-purple-700 font-semibold mt-1 inline-block">(งบฯ สูงกว่าราคากลาง +48.08%)</span></td>
+                        <td class="p-3 text-slate-700">
+                            <span class="font-semibold text-purple-700">สถานะ: ยกเลิกจัดหา</span> (เสนอราคาเกินวงเงินราคากลาง)<br>
+                            <span class="text-xs text-red-600 font-medium"><i class="fas fa-exclamation-circle"></i> บจก. ยู-อิเล็คทริค ซิสเต็ม เสนอ: 42,564,600.00 บ. (+30.77% จากราคากลาง)</span><br>
+                            <span class="text-xs text-blue-600 font-medium mt-1 inline-block"><i class="fas fa-tools mr-1"></i> <b>แนวทางแก้ไข:</b> อยู่ระหว่างสอบถามราคากับผู้ขาย เพื่อดำเนินการจัดหาด้วยวิธีคัดเลือก เพื่อให้มีพัสดุเข้ามาใช้งานโดยเร็วที่สุด</span>
+                        </td>
+                    </tr>
+                    <tr class="border-b border-purple-100 bg-purple-50/40 hover:bg-purple-50 transition">
+                        <td class="p-3"><span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-bold w-full inline-flex items-center justify-center shadow-sm"><i class="fas fa-ban mr-1"></i> ยกเลิก</span></td>
+                        <td class="p-3 font-medium">6145-088-16600<br><span class="text-slate-500 text-xs">Bartap Connector Double Eye Bolt for 35-185 sq.mm</span></td>
+                        <td class="p-3 font-bold text-center text-slate-600">11</td>
+                        <td class="p-3 text-slate-600">กลาง: 3,890,905.20 บ.<br>งบฯ: 5,943,860.70 บ.<br><span class="text-xs bg-purple-100 px-2 py-0.5 rounded text-purple-700 font-semibold mt-1 inline-block">(งบฯ สูงกว่าราคากลาง +52.76%)</span></td>
+                        <td class="p-3 text-slate-700">
+                            <span class="font-semibold text-purple-700">ยกเลิกเมื่อ: 20 มี.ค. 69</span> (ไม่มีผู้ยื่นข้อเสนอ)<br>
+                            <span class="text-xs text-slate-500"><i class="fas fa-comment-dots text-slate-400"></i> บจก. ซิสเต็ม 3 แจ้งว่า: ไม่ทราบว่า กฟน. มีการออกประกวดราคา (e-bidding)</span><br>
+                            <span class="text-xs text-blue-600 font-medium mt-1 inline-block"><i class="fas fa-tools mr-1"></i> <b>แนวทางแก้ไข:</b> อยู่ระหว่างยืนยันราคากับผู้ขายว่าสามารถเสนอได้ และจะวนออกใหม่ (ยังไม่ระบุวิธีจัดหา)</span>
+                        </td>
+                    </tr>
+                    <tr class="border-b border-purple-100 bg-purple-50/40 hover:bg-purple-50 transition">
+                        <td class="p-3"><span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-bold w-full inline-flex items-center justify-center shadow-sm"><i class="fas fa-ban mr-1"></i> ยกเลิก</span></td>
+                        <td class="p-3 font-medium">4730-552-10000<br><span class="text-slate-500 text-xs">ท่อโลหะอ่อนชนิดกันน้ำฯ ขนาดระบุ 1 นิ้ว</span></td>
+                        <td class="p-3 font-bold text-center text-slate-600">10</td>
+                        <td class="p-3 text-slate-600">กลาง: 1,314,495.00 บ.<br>งบฯ: 1,445,944.50 บ.<br><span class="text-xs bg-purple-100 px-2 py-0.5 rounded text-purple-700 font-semibold mt-1 inline-block">(งบฯ สูงกว่าราคากลาง +10.00%)</span></td>
+                        <td class="p-3 text-slate-700">
+                            <span class="font-semibold text-purple-700">ยกเลิกเมื่อ: 6 มี.ค. 69</span> (ไม่มีผู้ยื่นข้อเสนอ)<br>
+                            <span class="text-xs text-slate-500"><i class="fas fa-comment-dots text-slate-400"></i> บจก. เซรามิค แจ้งว่า: ไม่ทราบประกาศเชิญชวน จึงไม่ได้เข้ายื่นข้อเสนอ</span><br>
+                            <span class="text-xs text-blue-600 font-medium mt-1 inline-block"><i class="fas fa-tools mr-1"></i> <b>แนวทางแก้ไข:</b> อยู่ระหว่างยืนยันราคากับผู้ขายว่าสามารถเสนอได้ และจะวนออกใหม่ (ยังไม่ระบุวิธีจัดหา)</span>
+                        </td>
+                    </tr>
+
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold w-full inline-block text-center shadow-sm">วิกฤต (Critical)</span></td>
+                        <td class="p-3 font-medium">6155-160-57200<br><span class="text-slate-500 text-xs">PIN POST INSULATOR CLASS 56/57-2</span></td>
+                        <td class="p-3 text-red-600 font-bold text-center">5</td>
+                        <td class="p-3 text-red-600 font-semibold">กลาง: 954 บ.<br>เสนอต่ำสุด: 1,300 บ. <br><span class="text-xs bg-red-100 px-1 rounded text-red-700 mt-1 inline-block">(+36.2%)</span></td>
+                        <td class="p-3 text-slate-600">อยู่ระหว่างทำ TOR / ส่ง ฝจท.<br><span class="text-xs text-red-500 font-medium">* ผู้ขายไม่ยืนยันราคา รอวันยื่นเสนอ (Stock ต่ำที่สุด)</span></td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold w-full inline-block text-center shadow-sm">สูง (High)</span></td>
+                        <td class="p-3 font-medium">6145-075-31300<br><span class="text-slate-500 text-xs">FULL TENSION SLEEVE 35 SQMM. AL</span></td>
+                        <td class="p-3 font-bold text-center text-slate-600">12</td>
+                        <td class="p-3 text-orange-600 font-semibold">กลาง: 210 บ.<br>เสนอต่ำสุด: 300 บ. <br><span class="text-xs bg-orange-100 px-1 rounded text-orange-700 mt-1 inline-block">(+42.8%)</span></td>
+                        <td class="p-3 text-slate-600">อยู่ระหว่างทำ TOR / ส่ง ฝจท.<br><span class="text-xs text-slate-500">* ผู้ขายไม่สามารถยืนยันราคาได้ รอวันยื่นข้อเสนอ</span></td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง</span></td>
+                        <td class="p-3 font-medium">6145-265-33320<br><span class="text-slate-500 text-xs">COMP SPL KIT 24KV 400-400-240 SQMM.</span></td>
+                        <td class="p-3 font-semibold text-center text-indigo-600">งานโครงการ</td>
+                        <td class="p-3 text-slate-600">กลาง: 54,000 บ.<br>เสนอต่ำสุด: 54,000 บ.</td>
+                        <td class="p-3 text-slate-600">อยู่ระหว่างทำ TOR / ส่ง ฝจท.<br><span class="text-xs text-slate-500">* ผู้ขายไม่สามารถยืนยันราคาได้ รอวันยื่นข้อเสนอ</span></td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง</span></td>
+                        <td class="p-3 font-medium">5920-341-05000<br><span class="text-slate-500 text-xs">D-FUSE QUICK RESPONSE 50A</span></td>
+                        <td class="p-3 font-bold text-center text-slate-600">12</td>
+                        <td class="p-3 text-slate-600">กลาง: 55 บ.<br>เสนอต่ำสุด: 55 บ.</td>
+                        <td class="p-3 text-slate-600">ยื่นข้อเสนอ 27 มี.ค. 69<br><span class="text-xs text-slate-500">* ผู้ขายไม่สามารถยืนยันราคาได้ รอวันยื่นข้อเสนอ</span></td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold w-full inline-block text-center shadow-sm">เฝ้าระวัง</span></td>
+                        <td class="p-3 font-medium">5920-344-50000<br><span class="text-slate-500 text-xs">NETWORK FUSE 500A</span></td>
+                        <td class="p-3 font-bold text-center text-slate-600">18</td>
+                        <td class="p-3 text-slate-600">กลาง: 3,685 บ.<br>เสนอต่ำสุด: 3,685 บ.</td>
+                        <td class="p-3 text-slate-600">ยื่นข้อเสนอ 26 มี.ค. 69<br><span class="text-xs text-slate-500">* ผู้ขายไม่สามารถยืนยันราคาได้ รอวันยื่นข้อเสนอ</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="mb-4 text-2xl font-bold text-slate-800 mt-16 animate-fade-in" style="animation-delay: 0.4s;"><i class="fas fa-truck-fast text-emerald-600 mr-2"></i>ส่วนที่ 2: สถานะการส่งมอบพัสดุจากผู้ขาย (Delivery Status)</div>
+        <hr class="border-slate-300 mb-6 animate-fade-in" style="animation-delay: 0.4s;">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 animate-fade-in" style="animation-delay: 0.5s;">
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-emerald-500 bg-emerald-50/30">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-slate-500 font-semibold">สถานะปกติ / ส่งมอบได้ตามกำหนด</p>
+                        <h2 class="text-3xl font-bold text-emerald-600 mt-1">9 <span class="text-lg text-slate-600 font-normal">รายการ</span></h2>
+                        <p class="text-xs text-emerald-700 mt-1"><i class="fas fa-check-circle mr-1"></i> ผู้ขายยืนยันไม่มีปัญหาขนส่ง</p>
+                    </div>
+                    <div class="bg-emerald-100 p-3 rounded-full text-emerald-500"><i class="fas fa-box-check text-2xl"></i></div>
+                </div>
+            </div>
+            
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-yellow-400">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm text-slate-500 font-semibold">ต้องติดตามใกล้ชิด (Monitor)</p>
+                        <h2 class="text-3xl font-bold text-yellow-600 mt-1">1 <span class="text-lg text-slate-600 font-normal">รายการ</span></h2>
+                        <p class="text-xs text-yellow-700 mt-1"><i class="fas fa-clock mr-1"></i> รอส่งมอบช่วง เม.ย. - พ.ค.</p>
+                    </div>
+                    <div class="bg-yellow-100 p-3 rounded-full text-yellow-500"><i class="fas fa-search-location text-2xl"></i></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 shadow-sm bg-gradient-to-br from-white to-emerald-50 border border-emerald-100">
+                <h3 class="text-md font-bold mb-3 text-emerald-900"><i class="fas fa-shield-alt text-emerald-500 mr-2"></i>มาตรการรับมือด้านการส่งมอบ</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-start text-sm">
+                        <i class="fas fa-caret-right text-emerald-500 mt-1 mr-2"></i>
+                        <span class="text-slate-700"><b>เจรจาขอแบ่งรับงวดงาน:</b> สำหรับสินค้าที่พร้อมมอบ เพื่อนำเข้า Stock ทันที</span>
+                    </li>
+                    <li class="flex items-start text-sm">
+                        <i class="fas fa-caret-right text-emerald-500 mt-1 mr-2"></i>
+                        <span class="text-slate-700"><b>ติดตามสถานะเรือ:</b> สินค้านำเข้าจากอเมริกา/ยุโรป อย่างใกล้ชิด</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 shadow-sm animate-fade-in custom-scrollbar overflow-x-auto" style="animation-delay: 0.6s;">
+            <h3 class="text-xl font-bold mb-4"><i class="fas fa-list-check text-slate-600 mr-2"></i>รายละเอียดสถานะการส่งมอบจากผู้ขาย (รวม 10 รายการ)</h3>
+            <table class="w-full text-left border-collapse min-w-[1000px]">
+                <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-sm border-b-2 border-slate-200">
+                        <th class="p-3 rounded-tl-lg w-28">สถานะ</th>
+                        <th class="p-3 w-72">รหัส / รายการพัสดุ (Item)</th>
+                        <th class="p-3">ประเทศต้นทาง</th>
+                        <th class="p-3">ปริมาณ</th>
+                        <th class="p-3 rounded-tr-lg">คำชี้แจงจากผู้ขาย / สถานะปัจจุบัน</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    
+                    <tr class="border-b border-slate-100 bg-yellow-50/30 hover:bg-yellow-50 transition">
+                        <td class="p-3"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-eye mr-1"></i> เฝ้าระวัง</span></td>
+                        <td class="p-3 font-medium">5920-344-35000<br><span class="text-slate-600">NETWORK FUSE 350A</span><br><span class="text-slate-400 text-xs">Fuse & Switches</span></td>
+                        <td class="p-3">Mexico</td>
+                        <td class="p-3 font-semibold">1,000</td>
+                        <td class="p-3 text-slate-700">ผู้ขายแจ้งว่าจะส่งมอบพัสดุให้ กฟน. ประมาณปลายเดือน เม.ย. ถึงต้นเดือน พ.ค.<br><span class="text-xs text-orange-600 font-medium">* นำเข้าจากทวีปอเมริกา ต้องติดตามแผนการเดินเรือล่วงหน้า</span></td>
+                    </tr>
+
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">6145-195-15000<br><span class="text-slate-600">ELECTROLYTIC COPPER CATHODE</span><br><span class="text-slate-400 text-xs">วัตถุดิบ (Raw Material)</span></td>
+                        <td class="p-3 text-xs">Australia/Poland/China</td>
+                        <td class="p-3 font-semibold">4,594,000</td>
+                        <td class="p-3 text-slate-600">ประสานข้อมูลกับบริษัทแจ้งว่าไม่มีปัญหาด้านการขนส่ง เนื่องจากสัญญาผู้ขายทำสัญญาซื้อและนำเข้าจากประเทศจีน</td>
+                    </tr>
+                    
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">6145-195-20000<br><span class="text-slate-600">ALUMINUM INGOT</span><br><span class="text-slate-400 text-xs">วัตถุดิบ (Raw Material)</span></td>
+                        <td class="p-3 text-xs">Australia/Malaysia</td>
+                        <td class="p-3 font-semibold">2,906,000</td>
+                        <td class="p-3 text-slate-600">ประสานกับบริษัทแจ้งว่าไม่มีปัญหาด้านการขนส่ง สามารถดำเนินการส่งมอบได้ตามกำหนดในสัญญา</td>
+                    </tr>
+
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">6145-260-34100<br><span class="text-slate-600">STR JOINT SPL KIT 12/20kV F/400 SQMM.</span><br><span class="text-slate-400 text-xs">Cable Accessories</span></td>
+                        <td class="p-3">China</td>
+                        <td class="p-3 font-semibold">2,000</td>
+                        <td class="p-3 text-slate-600">ประสานกับบริษัทแจ้งว่าไม่มีปัญหาด้านการขนส่ง สามารถดำเนินการส่งมอบได้ตามกำหนดในสัญญา</td>
+                    </tr>
+
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">6145-260-34300<br><span class="text-slate-600">STR JOINT SPL KIT 12/20kV F/800 SQMM.</span><br><span class="text-slate-400 text-xs">Cable Accessories</span></td>
+                        <td class="p-3">Germany</td>
+                        <td class="p-3 font-semibold">250</td>
+                        <td class="p-3 text-slate-600">บริษัทผู้ขายแจ้งว่าไม่มีปัญหาเนื่องจากสัญญานี้มีการสั่งของล่วงหน้าไปแล้ว สามารถดำเนินการส่งมอบได้ตามกำหนด</td>
+                    </tr>
+
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">5920-475-20000<br><span class="text-slate-600">SURGE ARRESTER 21 KV 10 kA</span><br><span class="text-slate-400 text-xs">Lightning Arrester (MP8-8945-CGA)</span></td>
+                        <td class="p-3">USA</td>
+                        <td class="p-3 font-semibold">500</td>
+                        <td class="p-3 text-slate-600">ประสานกับบริษัทแจ้งว่าไม่มีปัญหา พัสดุในสัญญาดังกล่าวนำเข้ามาแล้ว สามารถดำเนินการส่งมอบได้ตามกำหนด</td>
+                    </tr>
+
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">5920-475-20000<br><span class="text-slate-600">SURGE ARRESTER 21 KV 10 kA</span><br><span class="text-slate-400 text-xs">Lightning Arrester (MA8-8766-WGA)</span></td>
+                        <td class="p-3">USA</td>
+                        <td class="p-3 font-semibold">400</td>
+                        <td class="p-3 text-slate-600">ประสานกับบริษัทแจ้งว่าไม่มีปัญหา พัสดุในสัญญาดังกล่าวนำเข้ามาแล้ว สามารถดำเนินการส่งมอบได้ตามกำหนด</td>
+                    </tr>
+
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">5920-341-00600<br><span class="text-slate-600">D-FUSE QUICK RESPONSE 6A</span><br><span class="text-slate-400 text-xs">Fuse & Switches</span></td>
+                        <td class="p-3">Poland</td>
+                        <td class="p-3 font-semibold">10,000</td>
+                        <td class="p-3 text-slate-600">ผู้ขายแจ้งว่าพัสดุในสัญญานี้นำเข้ามาพร้อมส่งมอบให้ กฟน. แล้ว (สัญญานี้กำหนดส่งของแบ่งออกเป็น 2 งวด งวดแรกรับเข้า Stock ไปแล้ว)</td>
+                    </tr>
+
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">6145-066-90800<br><span class="text-slate-600">UNIVERSAL TAP F/500 SQMM. (CU) R&T</span><br><span class="text-slate-400 text-xs">Connectors</span></td>
+                        <td class="p-3">USA</td>
+                        <td class="p-3 font-semibold">1,500</td>
+                        <td class="p-3 text-slate-600">บริษัทผู้ขายแจ้งว่าไม่มีปัญหาเนื่องจากสัญญานี้มีการสั่งของล่วงหน้าไปแล้ว สามารถดำเนินการส่งมอบได้ตามกำหนด</td>
+                    </tr>
+
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold flex items-center justify-center shadow-sm"><i class="fas fa-check mr-1"></i> ปกติ</span></td>
+                        <td class="p-3 font-medium">6145-092-15300<br><span class="text-slate-600">GROUND ROD CLAMP 5/8" F/16-35 SQMM.(CU)</span><br><span class="text-slate-400 text-xs">Connectors</span></td>
+                        <td class="p-3">Brazil</td>
+                        <td class="p-3 font-semibold">680</td>
+                        <td class="p-3 text-slate-600">บริษัทผู้ขายแจ้งว่าไม่มีปัญหาเนื่องจากสัญญานี้มีการสั่งของล่วงหน้าไปแล้ว สามารถดำเนินการส่งมอบได้ตามกำหนด</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['PIN POST INSULATOR', 'FULL TENSION SLEEVE'],
+                    datasets: [
+                        {
+                            label: 'ราคากลาง (บาท)',
+                            data: [954, 210],
+                            backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                            borderColor: 'rgba(59, 130, 246, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'ราคาเสนอต่ำสุดที่ได้รับ (บาท)',
+                            data: [1300, 300],
+                            backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                            borderColor: 'rgba(239, 68, 68, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { family: 'Prompt' } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0, 0, 0, 0.05)' }, ticks: { font: { family: 'Prompt' } } },
+                        x: { grid: { display: false }, ticks: { font: { family: 'Prompt' } } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
